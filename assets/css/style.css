@@ -1100,6 +1100,104 @@ button.cred__card:focus-visible .cred__card-text { text-decoration: underline; }
   background: var(--c-ink);
 }
 
+.detail__bullets strong,
+.detail__steps strong { font-weight: 600; }
+
+.detail__block p + .detail__bullets,
+.detail__block p + .detail__steps,
+.detail__block p + .detail__costs { margin-top: 14px; }
+
+.detail__block .detail__bullets + p,
+.detail__block .detail__steps + p,
+.detail__block .detail__costs + p { margin-top: 16px; }
+
+/* 본문 안 캡처. 읽기 폭(720px)에 맞춰 넣는다 */
+.detail__shot { margin-top: 16px; }
+
+.detail__shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+}
+
+.detail__shot figcaption {
+  margin-top: 8px;
+  font-size: var(--t-meta);
+  line-height: 1.6;
+  color: var(--c-meta);
+}
+
+/* 두 장을 나란히. 이미지마다 --ar(가로/세로 비)만큼 폭을 나눠 높이를 맞춘다 */
+.detail__pair {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.detail__pair img {
+  flex: var(--ar, 1) 1 0;
+  min-width: 0;
+}
+
+/* 번호 단계 목록 */
+.detail__steps {
+  counter-reset: step;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.detail__steps li {
+  position: relative;
+  padding: 12px 0 12px 44px;
+  border-top: 1px solid var(--c-line);
+  counter-increment: step;
+}
+
+.detail__steps li:last-child { border-bottom: 1px solid var(--c-line); }
+
+.detail__steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font: 600 var(--t-label) / 1.75 var(--font-display);
+  color: var(--c-meta);
+}
+
+/* 구현 · 제안 구분 표시 */
+.detail__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--c-line);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--c-meta);
+  vertical-align: 1px;
+}
+
+/* 구성별 월 비용 비교 */
+.detail__costs {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.detail__costs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.detail__costs > div:last-child { border-bottom: 1px solid var(--c-line); }
+
+.detail__costs dd {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .detail__nav {
   display: flex;
   justify-content: space-between;
@@ -1263,6 +1361,17 @@ button.cred__card:focus-visible .cred__card-text { text-decoration: underline; }
   }
 
   .cred__list { grid-template-columns: 1fr; }
+
+  /* 상세 페이지 캡처 두 장은 세로로 쌓는다 */
+  .detail__pair {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .detail__pair img {
+    flex: none;
+    width: 100%;
+  }
 }
 
 /* 태블릿 세로 폭 아래에서는 한 줄짜리 로고 락업이 좌측 업데이트 일자 · 우측 CONTACT/햄버거와 겹친다.

@@ -4,18 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Artifact Medical AI — KWON HYEONG LEE</title>
-<meta name="description" content="피부 병변 이미지를 분석해 Top-5 후보 질환과 GradCAM 히트맵을 제시하고, 의료진이 KCD 상병코드와 처방을 확정하도록 돕는 진료 워크플로우 지원 시스템.">
+<meta name="description" content="피부 병변 AI 진료 지원 시스템. 부스 동시 분석 요청을 로드밸런서와 AI 서버 수평 확장으로 해결하고, AI 예측과 의사의 확정 진단을 구조적으로 분리한 프로젝트.">
 <link rel="canonical" href="https://kannikii.github.io/work/artifact-medical-ai.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kannikii.github.io/work/artifact-medical-ai.html">
 <meta property="og:title" content="Artifact Medical AI — KWON HYEONG LEE">
-<meta property="og:description" content="AI 예측과 의료진의 확정 진단을 구조적으로 분리한 진료 워크플로우 지원 시스템.">
+<meta property="og:description" content="부스 동시 분석 요청을 로드밸런서와 AI 서버 수평 확장으로 해결한 피부 병변 AI 진료 지원 시스템.">
 <meta property="og:image" content="https://kannikii.github.io/assets/images/og-1200x630.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Artifact Medical AI — KWON HYEONG LEE">
-<meta name="twitter:description" content="AI 예측과 의료진의 확정 진단을 구조적으로 분리한 진료 워크플로우 지원 시스템.">
+<meta name="twitter:description" content="부스 동시 분석 요청을 로드밸런서와 AI 서버 수평 확장으로 해결한 피부 병변 AI 진료 지원 시스템.">
 <meta name="twitter:image" content="https://kannikii.github.io/assets/images/og-1200x630.png">
 
 <!-- 파비콘 — 헤더 로고와 같은 L 심볼(검은 사각형에서 L을 비워 낸 모양). ICO는 구형 브라우저용이고,
@@ -40,7 +40,7 @@
 
 <header class="site-header">
   <div class="site-header__inner">
-    <p class="site-updated"><span class="site-updated__label">Last updated</span> <time class="site-updated__date" datetime="2026-11-19">2026.11.19</time></p>
+    <p class="site-updated"><span class="site-updated__label">Last updated</span> <time class="site-updated__date" datetime="2026-12-03">2026.12.03</time></p>
 
     <a class="logo" href="../index.html">
       <span class="logo__name">KWON HYEONG LEE</span>
@@ -116,7 +116,7 @@
   <div class="detail-hero">
     <img src="../assets/images/work/artifact-hero-16x9.jpg" alt="Artifact Medical AI 진료 화면: 키오스크 예비 분석과 AI 병변 분석 히트맵, 처방 패널" width="1920" height="1080" fetchpriority="high" decoding="async">
     <div class="detail-hero__copy">
-      <p class="detail-hero__label">Spring Boot · FastAPI · MySQL</p>
+      <p class="detail-hero__label">Spring Boot · FastAPI · AWS</p>
       <h1 class="detail-hero__title">Artifact Medical AI</h1>
     </div>
   </div>
@@ -126,133 +126,176 @@
     <div class="detail__read">
       <div class="detail__overview">
         <p class="detail__summary">
-          피부 병변 이미지를 올리면 AI 모델이 Top-5 후보 질환과 신뢰도, 그리고 판단 근거를 보여주는 GradCAM 히트맵을 제시합니다.
-          의료진은 이를 참고해 KCD 상병코드와 처방 약품을 직접 확정합니다. AI가 진단을 대신하는 것이 아니라,
-          접수부터 처방·완료·이력 관리까지 이어지는 진료 워크플로우 안에서 판단을 보조하도록 설계한 프로토타입입니다.
-          EMR 솔루션 기업 비트컴퓨터와의 산학 협력으로 진행했습니다.
+          피부 병변 사진을 올리면 AI가 Top-5 후보 질환과 판단 근거 히트맵을 보여 주고, 의사가 KCD 상병코드와 처방을 직접 확정하는 진료 지원 시스템입니다.
+          접수부터 처방 · 증명서 발급까지 이어지는 진료 흐름 안에서 AI가 판단을 돕도록 설계했고, EMR 솔루션 기업 비트컴퓨터와 산학 협력으로 진행했습니다.
+          아래에는 우수팀으로 선정되어 4일간 부스를 운영하며 동시 분석 요청 문제를 인프라로 풀어낸 과정을 먼저 정리했습니다.
         </p>
 
         <dl class="detail__facts">
-          <div><dt>기간</dt><dd>2026.03 — 2026.08</dd></div>
-          <div><dt>역할</dt><dd>백엔드 · 도메인 설계 · AI 서버 연동</dd></div>
+          <div><dt>기간</dt><dd>2026.03 — 2026.11</dd></div>
+          <div><dt>역할</dt><dd>백엔드 · 도메인 설계 · AI 서버 연동 · AWS 인프라</dd></div>
           <div><dt>팀</dt><dd>아티팩트팀 · 산학협력 (비트컴퓨터)</dd></div>
           <div><dt>스택</dt><dd>Java 21, Spring Boot 3.5, Spring Security, JPA, FastAPI, PyTorch, MySQL 8.0</dd></div>
-          <div><dt>배포</dt><dd>Docker Compose 4개 서비스 · Local / AWS S3 전환</dd></div>
+          <div><dt>배포</dt><dd>AWS EC2 · Docker Compose · nginx 로드밸런서 · S3 · GitHub Actions</dd></div>
           <div><dt>링크</dt><dd><a href="https://github.com/kannikii/artifact-medical-ai" target="_blank" rel="noopener" class="repo-link"><svg class="repo-link__mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.011.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg><span>GitHub 저장소</span></a></dd></div>
         </dl>
       </div>
 
       <section class="detail__block">
         <h2 class="detail__h3">Problem</h2>
-        <p>
-          기존 피부 병변 AI 서비스 다수는 “AI가 진단명을 알려주는 것”에 초점을 맞춥니다.
-          그러나 실제 임상 현장에서 중요한 것은 로그인부터 접수, 진료, AI 분석, 진단 확정, 처방, 완료, 이력 관리까지
-          이어지는 흐름 전체입니다. 분석 결과가 아무리 정확해도 그 결과가 진료 기록으로 이어지지 않으면 쓰이지 않습니다.
-        </p>
-        <p>
-          동시에 의료 도메인에서는 “AI가 예측한 것”과 “의료진이 확정한 것”을 섞어 기록하면 안 됩니다.
-          책임 소재가 흐려지고, 나중에 모델을 바꾸면 과거 진료 기록의 의미까지 달라집니다.
-        </p>
+        <p>우수팀으로 선정되어 4일 동안 부스를 운영하게 되었습니다. 방문객 여러 명이 동시에 사진을 찍어 분석을 요청할 수 있는 상황이었지만, AI 분석은 컨테이너 하나가 모든 요청을 받는 구조였습니다.</p>
+        <ul class="detail__bullets">
+          <li><strong>입력값 오염</strong> — 판단 근거 히트맵을 만들 때 모델에 거는 hook을 요청들이 함께 써서, 동시에 들어온 요청끼리 결과가 섞일 수 있었습니다.</li>
+          <li><strong>직렬 처리</strong> — 섞임을 막으려고 모델마다 lock을 걸면 요청이 한 줄로 처리되어, 방문객이 몰릴수록 뒷사람의 대기 시간이 길어질 수밖에 없었습니다.</li>
+        </ul>
+        <p>정확성은 lock으로 지키되, 처리량은 서버를 늘려 확보해야 했습니다.</p>
       </section>
 
       <section class="detail__block">
         <h2 class="detail__h3">Approach</h2>
-        <p>
-          AI 예측과 의료진의 결정을 구조적으로 분리했습니다. 분석 결과와 처방은 별도 테이블이며,
-          처방은 분석 없이도 작성할 수 있도록 분석 식별자를 선택 값으로 두었습니다.
-          AI 서버가 죽어도 진료는 계속되고, 모델을 교체해도 확정 진단 기록은 그대로 남습니다.
-        </p>
-        <p>
-          진료 진행은 도메인 엔티티에 캡슐화한 8단계 상태머신으로 관리했습니다.
-          잘못된 순서의 호출은 서비스 계층이 아니라 엔티티에서 거부되므로, 컨트롤러가 늘어나도 상태 규칙이 흩어지지 않습니다.
-          이미지 저장소는 인터페이스로 추상화해 개발은 로컬 디스크, 운영은 S3로 같은 코드가 동작합니다.
-        </p>
-      </section>
-
-      <section class="detail__block">
-        <h2 class="detail__h3">Result</h2>
-        <p>
-          프론트엔드, 백엔드, AI 서버, 데이터베이스 4개 서비스를 Docker Compose 한 번으로 기동해
-          접수부터 처방 완료까지 전 구간이 동작하는 프로토타입을 완성했습니다.
-          KCD 상병코드 약 2만 4천 건과 처방코드 약 49만 건을 검색 가능한 상태로 적재했습니다.
-        </p>
-        <p>
-          WITHUS 프로젝트 경진대회(S.M.A.R.T 토너먼트) 최우수상, In-Jeju Challenge 사물인터넷
-          혁신융합대학사업단 최우수상(총장상)을 받았습니다.
-        </p>
+        <p>처음에는 서버에 남는 CPU 코어로 AI 컨테이너를 하나 더 띄우려 했습니다. 하지만 2GB 메모리 인스턴스에는 모델을 올린 워커를 하나 더 둘 여유가 없었고, 수직 확장부터 필요하다는 것을 확인했습니다. 그래서 단계를 나눠 확장했습니다.</p>
+        <ol class="detail__steps">
+          <li><strong>수직 확장</strong> — 메인 서버를 8GB 인스턴스로 올리고 AI 워커를 2개로 늘렸습니다.</li>
+          <li><strong>간단한 로드밸런서</strong> — 워커 앞에 nginx 로드밸런서를 두고 백엔드는 그 주소 하나만 호출하게 했습니다. 백엔드 코드는 바꾸지 않았습니다.</li>
+          <li><strong>수평 확장</strong> — AI 전용 인스턴스를 분리해 같은 로드밸런서 뒤에 붙였습니다. 응답하지 않는 워커는 잠시 빼고, AI 포트는 메인 서버에서만 접근하도록 막았습니다.</li>
+          <li><strong>리허설</strong> — 기기 3대로 동시 요청 시나리오 7가지를 돌렸습니다. 통과 기준(결과 섞임 0건, 대기 p95 15초 이내)은 미리 정해 두었습니다.</li>
+        </ol>
       </section>
     </div>
 
     <figure class="detail__figure">
-      <img src="../assets/images/work/artifact-arch-16x9.svg" alt="Artifact Medical AI 최종 아키텍처 다이어그램: ALB와 Auto Scaling Group, 인스턴스별 compose 스택, 공유 MySQL · S3, 부스 키오스크 흐름" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/images/work/artifact-scaleout-16x9.svg" alt="AI 서버 확장 과정: 단일 컨테이너 lock 직렬 처리 → 부스용 nginx 로드밸런서와 AI 워커 3개 → 부스 이후 ALB · Auto Scaling 실습과 복구" width="1600" height="900" loading="lazy" decoding="async">
       <figcaption>
-        ALB가 HTTPS 요청을 받아 Auto Scaling Group의 EC2로 나눠 보냅니다. 인스턴스마다 같은 compose 스택이 돌고 이미지는 S3, 데이터는 공유 MySQL에 두어 어느 인스턴스가 받아도 결과가 같습니다.
-        부스에서는 접수 때 발급한 QR로 태블릿이 사전 분석을 요청하고, 의사는 진료 화면에서 그 결과를 확인합니다. Gemini 호출은 백엔드에서만 일어나 프론트엔드는 API 키를 알지 못합니다.
+        ① 컨테이너 하나에 lock을 걸어 섞임은 막았지만 요청이 줄을 섭니다.<br>
+        ② 부스 구성: nginx 로드밸런서 뒤에 AI 워커 3개(메인 서버 2개 + AI 전용 인스턴스 1개)를 두었습니다.<br>
+        ③ 부스 이후: ALB와 Auto Scaling으로 옮겨 본 실습 구성이며, 검증 뒤 평소 규모로 되돌렸습니다.
       </figcaption>
     </figure>
 
     <div class="detail__read">
       <section class="detail__block">
+        <h2 class="detail__h3">Result</h2>
+        <p>부스를 운영한 4일 동안 분석 결과가 섞이거나 서버가 멈춘 일 없이 기능이 정상 동작했습니다. 행사가 끝난 뒤에는 인스턴스를 원래 크기로 되돌렸습니다.</p>
+        <p>WITHUS 프로젝트 경진대회(S.M.A.R.T 토너먼트) 최우수상, In-Jeju Challenge 사물인터넷 혁신융합대학사업단 최우수상(총장상)을 받았습니다.</p>
+      </section>
+
+      <section class="detail__block">
+        <h2 class="detail__h3">Beyond the Booth</h2>
+        <p>문제를 풀며 로드밸런서, 헬스 체크, 오토 스케일링을 처음 깊게 공부했습니다. 그러다 대규모 트래픽을 받는 엔터프라이즈급 아키텍처는 이 문제를 어떻게 푸는지 관심이 생겼고, 부스 구성을 AWS 관리형 서비스로 옮겨 보는 실습을 기간을 정해 진행했습니다.</p>
+        <ul class="detail__bullets">
+          <li>정적 프론트엔드는 S3와 CloudFront로 분리했습니다.</li>
+          <li>외부 ALB는 HTTPS 요청을 Spring Boot로, 내부 ALB는 AI 서버로 나눠 보내도록 구성했습니다.</li>
+          <li>AI 서버는 Auto Scaling 그룹(1~4대, CPU 60% 목표)으로 묶고, 모델이 다 올라온 서버에만 트래픽이 가도록 /health/ready로 헬스 체크했습니다.</li>
+          <li>배포는 GitHub Actions가 arm64 이미지를 빌드해 헬스 체크로 먼저 검증한 뒤 ECR에 올리고, 인스턴스를 순서대로 교체하도록 만들었습니다. AWS 인증은 액세스 키 대신 OIDC를 썼습니다.</li>
+        </ul>
+        <p>구성을 키울 때 비용이 어떻게 달라지는지도 비교했습니다. 서울 리전 온디맨드 기준 월 추정치입니다.</p>
+        <dl class="detail__costs">
+          <div><dt>단일 인스턴스 (평소 운영)</dt><dd>약 $22</dd></div>
+          <div><dt>ALB + Auto Scaling (실습 구성)</dt><dd>약 $109</dd></div>
+          <div><dt>DB 이중화 + 백엔드 Auto Scaling (검토안)</dt><dd>약 $172</dd></div>
+        </dl>
+        <p>지금 트래픽에는 단일 인스턴스로 충분하다고 판단해, 검증을 마친 뒤 원래 구성으로 되돌렸습니다. 필요할 때 다시 꺼낼 수 있도록 SQS 비동기 처리, 프라이빗 서브넷 · WAF 구성안까지 비교 문서로 정리해 두었습니다.</p>
+      </section>
+
+      <section class="detail__block">
+        <h2 class="detail__h3">Extensibility</h2>
+        <p>부스에서 실제 사용자를 받아 보니, 이 구조를 병원에 들인다면 어디까지 넓힐 수 있을지가 보였습니다.</p>
+        <p>먼저 진료과를 넓힐 수 있겠다는 생각이 들었습니다. AI 서버는 모델을 작업(task) 단위로 등록하는 구조라, 안저 · 흉부 X-ray · 병리 · 치과 파노라마처럼 이미지로 분류할 수 있는 진료과 모델을 같은 방식으로 추가할 수 있습니다. 진료과별 AI 서버를 로드밸런서 뒤에 붙이면 부스에서 했던 수평 확장을 그대로 응용할 수 있습니다.</p>
+        <p>다음으로 진료 기록으로 모델을 계속 키울 수 있겠다는 생각이 들었습니다. 이 시스템은 AI 예측과 의사가 확정한 진단 · 처방을 처음부터 따로 저장합니다. 환자의 진료 이미지와 의사의 확정 기록을 짝지어 별도 저장소에 쌓고, 다시 학습에 쓰는 순환을 만들 수 있습니다.</p>
+        <ol class="detail__steps">
+          <li><strong>진료</strong> — 의사가 AI 결과를 참고해 진료합니다.<span class="detail__tag">구현</span></li>
+          <li><strong>정답 라벨</strong> — 의사가 확정한 진단 · 처방이 이미지의 정답 라벨이 됩니다.<span class="detail__tag">구현</span></li>
+          <li><strong>별도 저장소</strong> — 비식별화와 라벨 검수를 거쳐 학습용 저장소에 따로 쌓습니다.<span class="detail__tag">제안</span></li>
+          <li><strong>재학습</strong> — 쌓인 데이터로 모델을 주기적으로 다시 학습합니다.<span class="detail__tag">제안</span></li>
+          <li><strong>기준선 검증</strong> — 지금 기록해 둔 평가 기준선보다 나을 때만 새 모델을 통과시킵니다.<span class="detail__tag">제안</span></li>
+          <li><strong>무중단 배포</strong> — 인스턴스를 순서대로 교체해 서비스를 멈추지 않고 반영합니다.<span class="detail__tag">구현</span></li>
+        </ol>
+        <p>실제 도입에는 환자 동의와 IRB 승인, 비식별화, 의료기기 소프트웨어(SaMD) 인허가 검토가 먼저 필요합니다.</p>
+      </section>
+
+      <section class="detail__block">
         <h2 class="detail__h3">Implementation</h2>
 
         <div class="detail__item">
-          <h3 class="detail__h4">8단계 진료 상태머신</h3>
-          <p>
-            진료 상태 전이를 도메인 엔티티 안에 두었습니다. 분석 중 유효하지 않은 이미지가 들어오면 진료 중 상태로 되돌리고,
-            어느 단계에서든 취소할 수 있습니다. 규칙을 어긴 호출은 예외로 거부됩니다.
-          </p>
-<pre>RECEIVED ─▶ IN_PROGRESS ─▶ ANALYZING ─▶ ANALYZED ─▶ DIAGNOSED ─▶ PRESCRIBED ─▶ COMPLETED
-                                ▲           │
-                                └─rollback──┘   잘못된 이미지 → 진료 중으로 복구
-
-            (어느 단계에서도 CANCELLED 가능)</pre>
+          <h3 class="detail__h4">AI 예측과 의사의 확정을 나눈 진료 흐름</h3>
+          <p>진료는 접수부터 완료까지 8단계 상태머신으로 관리하고, 전이 규칙은 도메인 엔티티 안에 두었습니다. 잘못된 순서의 호출은 409 Conflict로 거부되고, 처방 전까지는 취소할 수 있습니다. AI 분석 결과와 처방은 별도 테이블이라 AI 서버가 멈춰도 진료는 계속되고, 모델을 바꿔도 확정 기록은 그대로 남습니다.</p>
+          <figure class="detail__shot">
+            <img src="../assets/images/work/artifact-state.png" alt="진료 상태 전이도: 접수부터 진료 완료까지 8단계와 취소, 키오스크 예비분석 채널" width="1440" height="927" loading="lazy" decoding="async">
+            <figcaption>진료 상태 전이. 처방 저장과 진단 확정은 한 트랜잭션으로 처리합니다.</figcaption>
+          </figure>
         </div>
 
         <div class="detail__item">
-          <h3 class="detail__h4">상태를 갖지 않는 토큰 인증</h3>
-          <p>
-            비밀번호는 해시로 저장하고, 로그인 시 발급한 토큰을 모든 요청 헤더에 실어 보냅니다.
-            가입 API는 인증 없이 열려 있으므로 관리자 역할의 자가 등록은 서버에서 차단했습니다.
-            서명 키에는 기본값을 두지 않아, 설정하지 않으면 서버가 아예 기동되지 않습니다.
-          </p>
+          <h3 class="detail__h4">진료 화면</h3>
+          <p>진료 화면 한 곳에서 대기 환자 선택, 이미지 업로드와 AI 분석, 상병코드 · 처방 입력까지 이어서 처리합니다. 로그인 없이 둘러보는 데모 모드도 만들었습니다. 화면은 운영과 같고 API 요청만 브라우저 탭 안의 가상 서버가 받아, 실제 서버와 환자 기록에는 아무것도 남지 않습니다.</p>
+          <figure class="detail__shot">
+            <img src="../assets/images/work/artifact-clinic.jpg" alt="진료 화면: 대기 환자 목록, AI 분석 결과, 상병코드와 처방 입력 영역" width="1440" height="771" loading="lazy" decoding="async">
+            <figcaption>진료 화면. 환자 이름은 가렸습니다.</figcaption>
+          </figure>
         </div>
 
         <div class="detail__item">
-          <h3 class="detail__h4">GradCAM 설명 히트맵</h3>
-          <p>
-            모델이 어디를 보고 판단했는지 보여주는 히트맵을 분석 결과와 함께 저장합니다.
-            전용 라이브러리 없이 PyTorch의 forward hook과 Pillow만으로 구현해 컨테이너 이미지를 가볍게 유지했습니다.
-            히트맵 생성이 실패해도 분석 결과 자체는 정상 반환됩니다.
-          </p>
+          <h3 class="detail__h4">판단 근거 히트맵 (LayerCAM)</h3>
+          <p>모델이 어디를 보고 판단했는지 히트맵으로 보여 줍니다. 빨간 영역이 AI가 근거로 삼은 부분이고, 근거가 강한 곳은 번호 상자(최대 3개)와 확대 히트맵으로 따로 보여 줍니다. 확신이 낮으면 해당 부위를 확대해 다시 판정하고 '확신 낮음' 경고를 띄웁니다.</p>
+          <p>전용 라이브러리 없이 PyTorch와 Pillow만으로 구현했고, ISIC 병변 마스크 1,100장으로 확인한 히트맵 적중률은 91.5%입니다. 피부 병변 모델은 8종을 분류하며 Top-3 정확도 98.5%, 흑색종 재현율 89.3%입니다.</p>
+          <figure class="detail__shot">
+            <div class="detail__pair">
+              <img src="../assets/images/work/artifact-heatmap-bcc.jpg" alt="기저세포암 분석 결과: 신뢰도 99.5%와 번호 상자가 표시된 판단 근거 히트맵" width="640" height="708" style="--ar: 0.904" loading="lazy" decoding="async">
+              <img src="../assets/images/work/artifact-heatmap-mel.jpg" alt="흑색종 분석 결과: 판단 근거 히트맵과 번호 상자에 대응하는 확대 히트맵" width="470" height="726" style="--ar: 0.647" loading="lazy" decoding="async">
+            </div>
+            <figcaption>기저세포암과 흑색종 분석 화면. 흑색종 화면 아래의 확대 히트맵은 1번 상자 영역을 AI가 다시 본 결과입니다.</figcaption>
+          </figure>
+        </div>
+
+        <div class="detail__item">
+          <h3 class="detail__h4">모바일 사전 분석 · 접수 알림 · 대기 현황판</h3>
+          <p>접수증의 QR을 휴대폰으로 찍으면 로그인 없이 본인 확인 → 촬영 대상 선택 → 촬영 순서로 대기 중에 미리 분석을 받습니다. 결과는 방문 기록에 1:1로 붙어 의사 화면의 '대기 중 예비 분석결과' 카드로 넘어가고, 진료 상태에는 손대지 않습니다. 접수되면 텔레그램으로 알림을 보내며, 알림 버튼으로 사전 분석을 바로 시작할 수 있습니다. 대기 현황판은 이름 일부를 가린 채 순서를 안내합니다.</p>
+          <figure class="detail__shot">
+            <div class="detail__pair">
+              <img src="../assets/images/work/artifact-telegram.jpg" alt="텔레그램 접수 알림 메시지와 모바일 사전분석 시작 버튼" width="800" height="711" style="--ar: 1.125" loading="lazy" decoding="async">
+              <img src="../assets/images/work/artifact-waiting.jpg" alt="대기 현황판: 이름 일부를 가린 대기 순서 안내 화면" width="960" height="534" style="--ar: 1.798" loading="lazy" decoding="async">
+            </div>
+            <figcaption>텔레그램 접수 알림과 대기 현황판. 현황판의 이름은 앱이 일부를 가려 표시합니다.</figcaption>
+          </figure>
         </div>
 
         <div class="detail__item">
           <h3 class="detail__h4">외부 LLM 호출의 실패 설계</h3>
-          <p>
-            처방 코멘트는 외부 모델이 생성합니다. 외부 호출은 실패를 전제로 설계했습니다.
-            과부하 응답에는 1초, 2초 간격으로 최대 세 번까지 자동 재시도하고,
-            키가 설정되지 않은 환경에서는 오류 대신 안내 문구를 돌려줍니다. 출력 형식은 정확히 두 줄로 파싱합니다.
-          </p>
+          <p>처방 코멘트, 증명서 초안, 사전 분석 소견은 외부 LLM이 만들고, 모두 하나의 게이트웨이를 거칩니다. 503 · 429 · 시간 초과가 나면 Gemini → 다른 Gemini 모델 → Claude 순서로 넘어가고, 요청마다 시간 예산을 둡니다. 응답이 잘리거나 형식이 깨지면 버리고, 처방 코멘트는 처방 방향과 환자 주의사항 두 줄로 고정했습니다. 모두 실패하면 오류 대신 안내 문구를 보여 줍니다.</p>
+          <figure class="detail__shot">
+            <img src="../assets/images/work/artifact-llm-comment.jpg" alt="주상병 C443 선택 후 생성된 두 줄 처방 코멘트" width="702" height="302" loading="lazy" decoding="async">
+            <figcaption>주상병 C443을 고른 뒤 생성한 두 줄 코멘트 (데모 응답)</figcaption>
+          </figure>
+        </div>
+
+        <div class="detail__item">
+          <h3 class="detail__h4">증명서 발급</h3>
+          <p>처방전, 진단서, 진료확인서, 소견서, 진료의뢰서를 발급합니다. 필요한 항목은 AI가 초안을 채우고 의사가 검토해 확정합니다. 발급대장에 발급 당시 내용을 스냅숏으로 남겨 재발급과 무효 처리를 지원하고, 출력물의 QR은 생년월일 확인 뒤 문서를 열어 줍니다. 접수증 · 진료요약서 · 발급확인증은 80mm 영수증 프린터로 출력합니다.</p>
+          <figure class="detail__shot">
+            <img src="../assets/images/work/artifact-referral.png" alt="진료의뢰서 발급 화면: 의뢰 의료기관, 상병명, 진료일, 의뢰 사유" width="1440" height="588" loading="lazy" decoding="async">
+            <figcaption>진료의뢰서 발급 화면</figcaption>
+          </figure>
+        </div>
+
+        <div class="detail__item">
+          <h3 class="detail__h4">역할 기반 토큰 인증</h3>
+          <p>로그인하면 JWT를 발급하고 비밀번호는 BCrypt로 저장합니다. 의사 · 간호사 · 일반 · 관리자 역할에 맞춰 API마다 접근 범위를 나눴고(진단 확정 · 처방 · 서술형 서류는 의사만), 관리자 역할의 자가 가입은 서버에서 막았습니다. 서명 키 같은 비밀 값에는 기본값을 두지 않아, 설정이 빠지면 서버가 뜨지 않습니다.</p>
         </div>
 
         <div class="detail__item">
           <h3 class="detail__h4">대용량 코드 마스터 적재</h3>
-          <p>
-            상병코드와 처방코드는 합쳐서 55만 행이 넘는 엑셀 파일로 들어옵니다.
-            전체를 메모리에 올리지 않도록 스트리밍 방식으로 읽고, 서버 기동을 막지 않도록 별도 스레드에서 비동기로 적재합니다.
-            기동 직후 검색 결과가 비어 있다면 적재가 아직 끝나지 않은 것입니다.
-          </p>
+          <p>KCD 상병코드 약 2.4만 건과 약품 · 처방코드 약 49.6만 건을 엑셀에서 읽어 들입니다. 전체를 메모리에 올리지 않도록 스트리밍으로 읽고, 서버 기동을 막지 않도록 별도 스레드에서 비동기로 적재합니다.</p>
         </div>
       </section>
 
       <section class="detail__block">
         <h2 class="detail__h3">Retrospect</h2>
         <ul class="detail__bullets">
-          <li>AI 출력과 사람의 확정을 같은 테이블에 두지 않은 선택이, 모델을 바꿀 여지를 그대로 남겨 주었습니다.</li>
-          <li>상태 전이를 서비스가 아니라 엔티티에 두니 잘못된 호출이 컨트롤러까지 올라오지 않았습니다.</li>
-          <li>저장소를 인터페이스로 열어 둔 덕분에 로컬 개발과 클라우드 운영이 같은 코드로 돌아갔습니다.</li>
-          <li>외부 모델 호출은 정상 응답보다 실패 경로를 먼저 설계해야 한다는 것을 배웠습니다.</li>
-          <li>남은 과제는 테스트 코드와 배포 자동화, 그리고 역할별 접근 제어를 더 잘게 나누는 일입니다.</li>
+          <li>결과 섞임은 lock으로, 처리 속도는 서버를 늘려서 풀었습니다. 정확성과 처리량을 나눠 생각한 것이 해결의 실마리였습니다.</li>
+          <li>인프라는 필요한 만큼만 키우고 언제든 되돌릴 수 있게 두어야 한다는 것을 배웠습니다. 실습 구성도 비용을 비교한 뒤 원래대로 복구했습니다.</li>
+          <li>AI 출력과 의사의 확정을 처음부터 분리해 둔 덕분에, 모델 교체나 재학습 데이터 수집 같은 확장이 자연스럽게 이어졌습니다.</li>
+          <li>상태 전이를 엔티티에 두고 외부 LLM 호출은 실패 경로부터 설계한 방식은 다음 프로젝트에도 가져가려 합니다.</li>
+          <li>다음에는 부하 테스트 결과를 수치로 남겨 확장 판단의 근거로 삼고, 재학습 파이프라인을 실제로 구현해 보려 합니다.</li>
         </ul>
       </section>
     </div>
