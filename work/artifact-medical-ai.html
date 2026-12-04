@@ -40,7 +40,7 @@
 
 <header class="site-header">
   <div class="site-header__inner">
-    <p class="site-updated"><span class="site-updated__label">Last updated</span> <time class="site-updated__date" datetime="2026-12-03">2026.12.03</time></p>
+    <p class="site-updated"><span class="site-updated__label">Last updated</span> <time class="site-updated__date" datetime="2026-12-04">2026.12.04</time></p>
 
     <a class="logo" href="../index.html">
       <span class="logo__name">KWON HYEONG LEE</span>
@@ -202,12 +202,28 @@
         <p>부스에서 실제 사용자를 받아 보니, 이 구조를 병원에 들인다면 어디까지 넓힐 수 있을지가 보였습니다.</p>
         <p>먼저 진료과를 넓힐 수 있겠다는 생각이 들었습니다. AI 서버는 모델을 작업(task) 단위로 등록하는 구조라, 안저 · 흉부 X-ray · 병리 · 치과 파노라마처럼 이미지로 분류할 수 있는 진료과 모델을 같은 방식으로 추가할 수 있습니다. 진료과별 AI 서버를 로드밸런서 뒤에 붙이면 부스에서 했던 수평 확장을 그대로 응용할 수 있습니다.</p>
         <p>다음으로 진료 기록으로 모델을 계속 키울 수 있겠다는 생각이 들었습니다. 이 시스템은 AI 예측과 의사가 확정한 진단 · 처방을 처음부터 따로 저장합니다. 환자의 진료 이미지와 의사의 확정 기록을 짝지어 별도 저장소에 쌓고, 다시 학습에 쓰는 순환을 만들 수 있습니다.</p>
+      </section>
+    </div>
+
+    <figure class="detail__figure">
+      <img src="../assets/images/work/artifact-learning-loop-16x9.svg" alt="진료 기록 학습 순환: 진료 사진 → AI 서버 → 의사가 확정한 진단을 정답 라벨로 저장 → 비식별화와 전문의 2인 검수 → 운영 DB와 분리된 학습 저장소(학습용 · 검증용) → 재학습 → 기준선 검증 → 무중단 배포로 AI 서버에 반영" width="1600" height="900" loading="lazy" decoding="async">
+      <figcaption>
+        ① 진료에서 의사가 확정한 진단 · 처방을 이미지의 정답 라벨로 저장합니다.<br>
+        ② 비식별화와 전문의 교차 검수를 통과한 데이터만 별도 학습 저장소로 옮깁니다.<br>
+        ③ 학습 저장소는 운영 DB와 분리하고, 학습용과 고정된 검증용으로 나눠 둡니다.<br>
+        ④ 재학습한 모델은 기준선을 넘을 때만 무중단으로 배포하고, 넘지 못하면 지금 모델을 유지합니다.<br>
+        실선은 지금 동작하는 부분, 점선은 병원 도입 시 제안입니다. 검수 · 비식별화 기준은 AI Hub 피부 질환 진단 의료 이미지 데이터 구축 가이드라인을 참고했습니다.
+      </figcaption>
+    </figure>
+
+    <div class="detail__read">
+      <section class="detail__block">
         <ol class="detail__steps">
           <li><strong>진료</strong> — 의사가 AI 결과를 참고해 진료합니다.<span class="detail__tag">구현</span></li>
           <li><strong>정답 라벨</strong> — 의사가 확정한 진단 · 처방이 이미지의 정답 라벨이 됩니다.<span class="detail__tag">구현</span></li>
-          <li><strong>별도 저장소</strong> — 비식별화와 라벨 검수를 거쳐 학습용 저장소에 따로 쌓습니다.<span class="detail__tag">제안</span></li>
-          <li><strong>재학습</strong> — 쌓인 데이터로 모델을 주기적으로 다시 학습합니다.<span class="detail__tag">제안</span></li>
-          <li><strong>기준선 검증</strong> — 지금 기록해 둔 평가 기준선보다 나을 때만 새 모델을 통과시킵니다.<span class="detail__tag">제안</span></li>
+          <li><strong>별도 저장소</strong> — 비식별화와 전문의 2인 교차 검수를 거쳐, 운영 DB와 분리된 학습 저장소에 쌓습니다.<span class="detail__tag">제안</span></li>
+          <li><strong>재학습</strong> — 쌓인 학습용 데이터로 모델을 주기적으로 다시 학습합니다.<span class="detail__tag">제안</span></li>
+          <li><strong>기준선 검증</strong> — 고정해 둔 검증용 데이터로 평가해, 지금 기준선보다 나을 때만 새 모델을 통과시킵니다.<span class="detail__tag">제안</span></li>
           <li><strong>무중단 배포</strong> — 인스턴스를 순서대로 교체해 서비스를 멈추지 않고 반영합니다.<span class="detail__tag">구현</span></li>
         </ol>
         <p>실제 도입에는 환자 동의와 IRB 승인, 비식별화, 의료기기 소프트웨어(SaMD) 인허가 검토가 먼저 필요합니다.</p>
