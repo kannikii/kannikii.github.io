@@ -682,7 +682,13 @@
     var copy = first.cloneNode(true);
     stripIds(copy);
     FIELDS.forEach(function (f) {
-      $$(f.sel, copy).forEach(function (el) { el.textContent = ''; });
+      $$(f.sel, copy).forEach(function (el) {
+        el.textContent = '';
+        /* 본보기 카드 글자에만 붙인 조정(예: card__desc--fit)은 새 카드로 옮기지 않는다 */
+        el.className = el.className.split(' ').filter(function (c) {
+          return c && c.indexOf('--') < 0;
+        }).join(' ');
+      });
     });
     if (copy.hasAttribute('href')) { copy.setAttribute('href', ''); }
     return copy;

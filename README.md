@@ -148,6 +148,8 @@ apple-touch-icon 세 줄로 참조한다.
 - **WORK** — `.work__grid` 안의 `<a class="card">` 두 개. 링크는 `work/pop-it.html`, `work/artifact-medical-ai.html`.
 - **SIDE PROJECTS** — `.lab__track` 맨 앞은 Trupass(GitHub 조직)다. 상세 페이지가 있는 카드는 SpeakFlow(`work/speakflow.html`) 하나이고 나머지는 GitHub로 간다.
   카드마다 이름과 날짜 사이에 한 줄 소개(`.card__desc`)가 있다. 두 줄을 넘으면 말줄임표로 끊긴다.
+  한 장이라도 두 줄이 되면 날짜 줄을 맞추느라 다른 카드에 모두 빈 줄이 생긴다. 카드 폭(235px)을 넘는 소개에는
+  `card__desc--fit` 을 붙여 13px 한 줄로 맞춘다 (지금은 Trupass). 관리자 모드의 새 카드에는 이 클래스가 옮겨 가지 않는다.
 - **LAB** — `.lab__track` 안의 카드. 6~10개를 권장한다. 마지막 카드가 화면 오른쪽에서 잘려 보여야 "더 있다"는 신호가 된다.
   `assets/images/lab/` 에는 지금 화면에 없는 그림도 남아 있다. 관리자 모드에서 카드를 다시 넣을 때 고르라고 둔 것이다.
 - **WRITING** — `.writing__grid` 안의 카드. 태그는 최대 2개까지만 노출한다.
