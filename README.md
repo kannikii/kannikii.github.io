@@ -103,11 +103,12 @@ PDF는 맥의 Quick Look(`qlmanage -t`)으로 첫 장만 PNG로 뽑는다. `sips
 | `artifact_ai` | `artifact-gradcam.jpg` | Artifact 카드 (분석 결과 · Grad-CAM 한 쌍) |
 | `umc_close` | `IMG_7923.JPG` | UMC 10th 대상 카드 |
 | `injeju` | `IMG_7539.jpg` | In-Jeju Challenge 카드 |
-| `smart` | `IMG_6872.JPG` | WITHUS S.M.A.R.T 카드 |
+| `smart` | `IMG_6872.JPG` | WITHUS S.M.A.R.T 카드 아래 칸 (1학기 최우수상 보드) |
+| `smart_daesang` | `IMG_0587.JPG` | WITHUS S.M.A.R.T 카드 위 칸 · 2학기 대상 버튼 (대상 보드. 상장이 나오면 `cred/scan/smart-daesang.jpg` 만 바꾼다) |
 | `umc_daesang` | `동국대학교_SpringBoot_칸_이권형_대상.pdf` | UMC 10th 대상 상장 원본 |
 | `umc_completion` | `동국대학교_SpringBoot_칸_이권형_수료증.pdf` | UMC 10th 수료증 원본 |
 | `oss_jangryeo` | `스픽플로우상장_이권형.pdf` | 오픈소스프로젝트 경진대회 장려상 원본 |
-| `smart_scan` | `SMART토너먼트 최우수상.pdf` | WITHUS S.M.A.R.T 최우수상 원본 |
+| `smart_scan` | `SMART토너먼트 최우수상.pdf` | WITHUS S.M.A.R.T 1학기 최우수상 원본 |
 | `injeju_scan` | `동국대학교 총장상.pdf` | In-Jeju Challenge 최우수상(총장상) 원본 |
 
 `SHOTS` 에 적힌 네 개는 깃허브 리드미에 올라와 있는 스크린샷이라 실행할 때마다 내려받는다.
@@ -120,7 +121,8 @@ XmasTreeNote), 없는 저장소는 목업 SVG 를 그대로 둔다.
 
 상장 사진은 비율이 제각각이라 2:3으로 자르면 한글이 잘린다. 그래서 검은 2:3 판 위에 사진을
 통째로 얹고(`plate()`) 아래 3분의 1을 캡션 자리로 비워 둔다. 카드 실제 폭이 200px 안팎이라
-이 여백이 없으면 캡션이 사진 위로 올라온다.
+이 여백이 없으면 캡션이 사진 위로 올라온다. 한 카드에 상이 두 개면(WITHUS) `plate_pair()` 로
+두 사진을 같은 자리에 위아래로 나눠 얹는다.
 
 실제 스크린샷이나 사진으로 바꾸고 싶으면 같은 경로에 같은 비율의 파일을 넣고
 `index.html` · `work/*.html` 의 `src` 를 바꾼다. `width` / `height` 속성은

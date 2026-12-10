@@ -63,7 +63,8 @@ PHOTOS = {
     'artifact_ai': 'artifact-gradcam.jpg',   # 리드미의 AI 분석 결과 · 히트맵 한 쌍
     'umc_close':   'IMG_7923.JPG',        # 대상 보드 근접
     'injeju':      'IMG_7539.jpg',        # In-Jeju Challenge 최우수상 총장상
-    'smart':       'IMG_6872.JPG',        # S.M.A.R.T. 토너먼트 최우수상
+    'smart':       'IMG_6872.JPG',        # S.M.A.R.T. 토너먼트 1학기 최우수상
+    'smart_daesang': 'IMG_0587.JPG',      # S.M.A.R.T. 토너먼트 2학기 대상. 보드가 옆으로 누워 있다
 }
 
 PDFS = {
@@ -166,6 +167,21 @@ def plate(im: Image.Image) -> Image.Image:
     return canvas
 
 
+def plate_pair(top: Image.Image, bottom: Image.Image, gap=14) -> Image.Image:
+    """검은 2:3 판에 사진 두 장을 위아래로 얹는다. 한 카드에 상 두 개를 담을 때 쓴다.
+
+    두 장 다 PLATE_ZONE 안에 들어가야 캡션과 겹치지 않는다. 한 장이 납작해지므로
+    넘기기 전에 보드의 핵심 글자(대회명 · 상 이름 · 상금)만 남게 잘라 둔다."""
+    w = PLATE_BOX[0]
+    h = (PLATE_ZONE - 40 - gap) // 2
+    canvas = Image.new('RGB', PLATE, (0, 0, 0))
+    x = (PLATE[0] - w) // 2
+    y = (PLATE_ZONE - (h * 2 + gap)) // 2
+    canvas.paste(cover(top, (w, h)), (x, y))
+    canvas.paste(cover(bottom, (w, h)), (x, y + h + gap))
+    return canvas
+
+
 def save(im: Image.Image, rel: str, quality=82) -> None:
     path = OUT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -226,7 +242,15 @@ def main() -> None:
          'cred/umc-award-2x3.jpg')
     save(plate(crop_frac(photo['injeju'], (0, .045, 1, .90))),
          'cred/injeju-award-2x3.jpg')
-    save(plate(crop_frac(photo['smart'], (0, 0, .985, 1))),
+    # WITHUS 는 같은 대회에서 받은 2학기 대상과 1학기 최우수상 보드를 위아래로
+    # 담는다. 대상 사진은 보드를 눕혀 찍어서 왼쪽으로 한 번 더 돌린다.
+    # 아래쪽 대학 로고 줄은 덜어 낸다. 남겨 두면 보드가 작아져 글자를 못 읽는다.
+    smart_daesang = crop_frac(
+        photo['smart_daesang'].transpose(Image.Transpose.ROTATE_90),
+        (0, .035, .985, .885))
+    # 대상 사진은 오른쪽 위에 책상이 비쳐 오른쪽을 조금 더 덜어 낸다.
+    save(plate_pair(crop_frac(smart_daesang, (0, .03, .965, .82)),
+                    crop_frac(photo['smart'], (0, 0, 1, .715))),
          'cred/smart-award-2x3.jpg')
 
     # --- 클릭하면 뜨는 원본 -------------------------------------------------
@@ -235,6 +259,9 @@ def main() -> None:
     scan(pdf['oss_jangryeo'], 'cred/scan/oss-project.jpg')
     scan(pdf['injeju_scan'], 'cred/scan/injeju.jpg')
     scan(pdf['smart_scan'], 'cred/scan/smart.jpg')
+    # 2학기 대상 상장이 나오기 전까지 보드 사진을 그 자리에 둔다.
+    # 상장이 나오면 같은 이름으로 이 파일만 바꾸면 된다.
+    scan(smart_daesang, 'cred/scan/smart-daesang.jpg')
 
 
 if __name__ == '__main__':
