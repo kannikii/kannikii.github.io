@@ -61,7 +61,7 @@ PHOTOS = {
     'popit_web':   'popit-web-main.jpg',     # POP+IT 웹 서비스 메인 화면 캡처
     'speakflow_web': 'speakflow-web-main.png',  # SpeakFlow 웹 앱 메인 화면 캡처
     'trupass_web': 'trupass-web-main.png',   # Trupass 배포된 웹 첫 화면 캡처 (로그인 없이 보이는 공개 화면)
-    'artifact_ai': 'artifact-gradcam.jpg',   # 리드미의 AI 분석 결과 · 히트맵 한 쌍
+    'artifact_ai': 'artifact-zoom-pair.png', # 발표 자료 속 AI 분석 화면 두 장(얼굴 · 점)을 이어 붙인 1200×800 합성본
     'umc_close':   'IMG_7923.JPG',        # 대상 보드 근접
     'injeju':      'IMG_7539.jpg',        # In-Jeju Challenge 최우수상 총장상
     'smart':       'IMG_6872.JPG',        # S.M.A.R.T. 토너먼트 1학기 최우수상
@@ -211,8 +211,9 @@ def main() -> None:
     shot = {k: prep(load_url(SHOT_URL + v)) for k, v in SHOTS.items()}
 
     # --- WORK -------------------------------------------------------------
-    # 카드는 분석 결과와 Grad-CAM 히트맵을 나란히 둔 한 쌍을 쓴다. 두 장이
-    # 짝이라 잘라 내면 뜻이 사라진다. 여백을 두고 통째로 넣는다.
+    # 카드는 확대 히트맵을 쓰는 지금의 분석 화면 두 장을 나란히 둔다. 얼굴(주사,
+    # 확대 2곳)과 점·피부 병변(흑색종, 확대 1곳)이다. 합성본이 이미 3:2 라 그대로
+    # 들어간다. 얼굴은 분석 상자 두 곳 밖을 해상도를 버려 흐린 뒤 합쳤다.
     save(contain(photo['artifact_ai'], WORK), 'work/artifact-medical-ai-3x2.jpg')
     # 히어로는 진료 화면 전체다. 원본이 커서 잘라도 또렷하다.
     save(cover(shot['artifact'], HERO, anchor=0), 'work/artifact-hero-16x9.jpg', 86)

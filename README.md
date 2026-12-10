@@ -101,7 +101,7 @@ PDF는 맥의 Quick Look(`qlmanage -t`)으로 첫 장만 PNG로 뽑는다. `sips
 | `popit_web` | `popit-web-main.jpg` | POP-IT 카드 · 상세 히어로 |
 | `speakflow_web` | `speakflow-web-main.png` | SpeakFlow LAB 카드 (배포된 웹 앱 메인) |
 | `trupass_web` | `trupass-web-main.png` | Trupass LAB 카드 (배포된 웹 첫 화면, 로그인 없이 보이는 공개 화면) |
-| `artifact_ai` | `artifact-gradcam.jpg` | Artifact 카드 (분석 결과 · Grad-CAM 한 쌍) |
+| `artifact_ai` | `artifact-zoom-pair.png` | Artifact 카드 (얼굴 · 점 분석 화면 두 장, 확대 히트맵) |
 | `umc_close` | `IMG_7923.JPG` | UMC 10th 대상 카드 |
 | `injeju` | `IMG_7539.jpg` | In-Jeju Challenge 카드 |
 | `smart` | `IMG_6872.JPG` | WITHUS S.M.A.R.T 카드 아래 칸 (1학기 최우수상 보드) |
