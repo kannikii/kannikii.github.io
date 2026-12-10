@@ -581,6 +581,26 @@ body {
 .lab .card__media { aspect-ratio: 16 / 10; }
 .lab .card__title { font-size: var(--t-card-sm); }
 
+/* 이름과 날짜 사이의 한 줄 소개. 날짜보다 한 단계 연하게 둔다.
+   길면 두 줄에서 끊고, 남는 높이는 소개 아래에 모아 날짜가 카드끼리 같은 줄에 서게 한다. */
+.lab__track > .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab .card__desc {
+  margin-top: 4px;
+  margin-bottom: auto;
+  font-size: var(--t-meta);
+  line-height: 1.45;
+  color: var(--c-desc);
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
 /* --- WRITING ------------------------------------------------------------- */
 .writing__grid {
   display: grid;

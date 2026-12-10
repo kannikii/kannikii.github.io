@@ -60,6 +60,7 @@ SHOT_URL = 'https://github.com/user-attachments/assets/'
 PHOTOS = {
     'popit_web':   'popit-web-main.jpg',     # POP+IT 웹 서비스 메인 화면 캡처
     'speakflow_web': 'speakflow-web-main.png',  # SpeakFlow 웹 앱 메인 화면 캡처
+    'trupass_web': 'trupass-web-main.png',   # Trupass 배포된 웹 첫 화면 캡처 (로그인 없이 보이는 공개 화면)
     'artifact_ai': 'artifact-gradcam.jpg',   # 리드미의 AI 분석 결과 · 히트맵 한 쌍
     'umc_close':   'IMG_7923.JPG',        # 대상 보드 근접
     'injeju':      'IMG_7539.jpg',        # In-Jeju Challenge 최우수상 총장상
@@ -229,6 +230,11 @@ def main() -> None:
     # SpeakFlow 는 배포된 웹 앱 캡처다. 헤더부터 히어로, 기능 카드 세 장까지
     # 한 화면에 들어간다.
     save(cover(photo['speakflow_web'], LAB, anchor=.35), 'lab/speakflow-16x10.jpg')
+
+    # Trupass 는 배포된 웹의 첫 화면 캡처다. 캡처 가장자리의 흰 테두리와 위쪽 메뉴 줄은
+    # 덜어 내고 워드마크와 소개 문구만 남긴다. 메뉴를 남기면 버튼이 가장자리에 붙어 잘린다.
+    save(cover(crop_frac(photo['trupass_web'], (.0247, .0944, .8858, .9556)), LAB),
+         'lab/trupass-16x10.jpg')
 
     save(contain(shot['hcb'], LAB, bg=(255, 255, 255)),
          'lab/handcraftedboard-16x10.jpg')

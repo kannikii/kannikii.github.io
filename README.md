@@ -30,7 +30,7 @@
 │     ├─ og-1200x630.png      Open Graph 이미지
 │     ├─ hero-16x9.svg        히어로 목업
 │     ├─ work/                WORK 카드 화면 캡처 · 상세 히어로 · 아키텍처 목업
-│     ├─ lab/                 LAB 카드용 이미지 (실제 캡처 4장 + 목업 5장, 현재 7장 노출)
+│     ├─ lab/                 LAB 카드용 이미지 (실제 캡처 5장 + 목업 5장, 현재 8장 노출)
 │     ├─ writing/             WRITING 썸네일 목업 3장
 │     └─ cred/                수상 사진 3장 + scan/ 상장 원본 4장
 ├─ tools/
@@ -100,6 +100,7 @@ PDF는 맥의 Quick Look(`qlmanage -t`)으로 첫 장만 PNG로 뽑는다. `sips
 |---|---|---|
 | `popit_web` | `popit-web-main.jpg` | POP-IT 카드 · 상세 히어로 |
 | `speakflow_web` | `speakflow-web-main.png` | SpeakFlow LAB 카드 (배포된 웹 앱 메인) |
+| `trupass_web` | `trupass-web-main.png` | Trupass LAB 카드 (배포된 웹 첫 화면, 로그인 없이 보이는 공개 화면) |
 | `artifact_ai` | `artifact-gradcam.jpg` | Artifact 카드 (분석 결과 · Grad-CAM 한 쌍) |
 | `umc_close` | `IMG_7923.JPG` | UMC 10th 대상 카드 |
 | `injeju` | `IMG_7539.jpg` | In-Jeju Challenge 카드 |
@@ -145,7 +146,8 @@ apple-touch-icon 세 줄로 참조한다.
 **섹션별 위치는 전부 `index.html` 안에 있다.** 주석으로 구획이 나뉘어 있다.
 
 - **WORK** — `.work__grid` 안의 `<a class="card">` 두 개. 링크는 `work/pop-it.html`, `work/artifact-medical-ai.html`.
-- **SIDE PROJECTS** — `.lab__track` 첫 카드만 상세 페이지(`work/speakflow.html`)로 가고 나머지는 GitHub로 간다.
+- **SIDE PROJECTS** — `.lab__track` 맨 앞은 Trupass(GitHub 조직)다. 상세 페이지가 있는 카드는 SpeakFlow(`work/speakflow.html`) 하나이고 나머지는 GitHub로 간다.
+  카드마다 이름과 날짜 사이에 한 줄 소개(`.card__desc`)가 있다. 두 줄을 넘으면 말줄임표로 끊긴다.
 - **LAB** — `.lab__track` 안의 카드. 6~10개를 권장한다. 마지막 카드가 화면 오른쪽에서 잘려 보여야 "더 있다"는 신호가 된다.
   `assets/images/lab/` 에는 지금 화면에 없는 그림도 남아 있다. 관리자 모드에서 카드를 다시 넣을 때 고르라고 둔 것이다.
 - **WRITING** — `.writing__grid` 안의 카드. 태그는 최대 2개까지만 노출한다.
