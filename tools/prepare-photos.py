@@ -71,6 +71,7 @@ PDFS = {
     'umc_completion': '동국대학교_SpringBoot_칸_이권형_수료증.pdf',
     'oss_jangryeo':   '스픽플로우상장_이권형.pdf',
     'smart_scan':     'SMART토너먼트 최우수상.pdf',
+    'injeju_scan':    '동국대학교 총장상.pdf',
 }
 
 
@@ -232,7 +233,7 @@ def main() -> None:
     scan(pdf['umc_daesang'], 'cred/scan/umc-daesang.jpg')
     scan(pdf['umc_completion'], 'cred/scan/umc-completion.jpg')
     scan(pdf['oss_jangryeo'], 'cred/scan/oss-project.jpg')
-    scan(crop_frac(photo['injeju'], (0, .045, 1, .90)), 'cred/scan/injeju.jpg')
+    scan(pdf['injeju_scan'], 'cred/scan/injeju.jpg')
     scan(pdf['smart_scan'], 'cred/scan/smart.jpg')
 
 
